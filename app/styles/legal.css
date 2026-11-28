@@ -1,0 +1,135 @@
+/* Offer, refund and privacy pages (/oferta, /refund, /privacy) */
+.legal-page {
+  min-height: 100dvh;
+}
+
+.legal-page__main {
+  width: min(calc(100% - 2rem), 48rem);
+  flex: 1 0 auto;
+  margin-inline: auto;
+  padding-block: 2rem 3rem;
+}
+
+.legal-document {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  color: var(--on-surface);
+  line-height: 1.6;
+}
+
+.legal-document__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.25rem;
+}
+
+.legal-document__header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.2;
+}
+
+.legal-document__header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.legal-document__header small {
+  color: var(--muted);
+}
+
+.legal-document__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.legal-document__section h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.legal-document__section p,
+.legal-document__section ul {
+  margin: 0;
+}
+
+.legal-document__section ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.legal-requisites {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.125rem;
+  background: var(--surface-elevated);
+}
+
+.legal-requisites dl {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.legal-requisites dl div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.legal-requisites dt {
+  color: var(--muted);
+}
+
+.legal-requisites dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.legal-links a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.legal-links a:hover {
+  color: var(--primary);
+}
+
+@media (max-width: 30rem) {
+  .legal-requisites dl div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+  }
+}
+
+.legal-consent {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.legal-consent a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.login-page__main > .legal-consent {
+  text-align: center;
+}

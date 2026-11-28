@@ -1,0 +1,89 @@
+/* PNG share export tugmalari */
+
+/* PNG share exports */
+.data-card-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.share-png-button {
+  display: inline-flex;
+  min-height: 1.9rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-elevated);
+  color: var(--primary);
+  padding: 0.3rem 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.share-png-button:hover {
+  border-color: var(--primary);
+  background: var(--primary-fixed);
+}
+
+.share-png-button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.compact-match__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.compact-match__footer .compact-match__venue {
+  min-width: 0;
+  justify-content: flex-start;
+}
+
+.timeline-fixture__tail {
+  display: flex;
+  min-width: 10rem;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.timeline-fixture__tail small {
+  color: var(--muted);
+  text-align: end;
+}
+
+@media (max-width: 48rem) {
+  .data-card-header__actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .timeline-fixture {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .timeline-fixture__teams {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .timeline-fixture__tail {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .timeline-fixture__tail small {
+    text-align: start;
+  }
+}

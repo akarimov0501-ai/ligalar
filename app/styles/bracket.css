@@ -1,0 +1,314 @@
+/* Knockout bracket */
+
+/* Knockout bracket */
+.bracket-card {
+  margin-top: 1rem;
+}
+
+.bracket-empty {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem;
+  color: var(--muted);
+}
+
+.bracket-empty strong {
+  color: var(--on-surface);
+}
+
+.bracket-hint {
+  display: none;
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.bracket-bye-note {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.bracket-scroll {
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.bracket-grid {
+  display: grid;
+  min-width: 48rem;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+/* A 2-team playoff is the final alone */
+.bracket-grid--1 {
+  min-width: 0;
+  grid-template-columns: minmax(0, 24rem);
+}
+
+.bracket-grid--2 {
+  grid-template-columns: repeat(2, minmax(16rem, 1fr));
+}
+
+.bracket-grid--3 {
+  grid-template-columns: repeat(3, minmax(16rem, 1fr));
+}
+
+.bracket-grid--4 {
+  grid-template-columns: repeat(4, minmax(16rem, 1fr));
+}
+
+.bracket-stage {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.bracket-stage > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--on-surface);
+}
+
+.bracket-stage > header span {
+  font-weight: 800;
+}
+
+.bracket-stage > header small {
+  color: var(--muted);
+}
+
+.bracket-stage__nodes {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 1rem;
+}
+
+.bracket-node {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  border-radius: var(--radius-lg);
+  background: var(--surface-elevated);
+  padding: 0.75rem;
+  box-shadow: 0 8px 24px -20px rgba(15, 23, 42, 0.35);
+}
+
+.bracket-node::after {
+  position: absolute;
+  top: 50%;
+  right: -1rem;
+  width: 1rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.7);
+  content: "";
+}
+
+.bracket-stage:last-child .bracket-node::after {
+  display: none;
+}
+
+.bracket-node__slot {
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 800;
+}
+
+.bracket-node__team {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  border-radius: var(--radius);
+  background: rgba(248, 250, 252, 0.9);
+  padding: 0.375rem 0.5rem;
+}
+
+.bracket-node__team strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bracket-node__team b {
+  font-size: 1rem;
+}
+
+.bracket-node footer {
+  display: flex;
+  min-height: 2rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.bracket-node__waiting {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Bracket creation modal: first-round pairs */
+.bracket-pairs {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.bracket-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0.375rem 0.75rem 0.75rem;
+}
+
+.bracket-pair.is-conflict {
+  border-color: var(--warning);
+  background: var(--warning-container);
+}
+
+.bracket-pair legend {
+  padding: 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.bracket-pair > span {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.bracket-pairs__reset {
+  align-self: flex-start;
+}
+
+@media (max-width: 40rem) {
+  .bracket-card .data-card-header {
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .bracket-card .data-card-header .button {
+    flex: 0 0 auto;
+  }
+
+  .bracket-hint {
+    display: block;
+  }
+
+  .bracket-scroll {
+    margin-inline: -0.25rem;
+    padding-inline: 0.25rem;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 0.25rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Fixed-width columns so 2/3/4-stage brackets don't stretch or leave dead space */
+  .bracket-grid[class*="bracket-grid--"] {
+    width: max-content;
+    min-width: 0;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 15rem;
+  }
+
+  .bracket-stage {
+    scroll-snap-align: start;
+  }
+
+  .bracket-node {
+    padding: 0.625rem;
+  }
+
+  .bracket-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.375rem;
+  }
+
+  .bracket-pair > span {
+    justify-self: center;
+  }
+}
+
+/* Read-only bracket (/schedule) and compact stage list (dashboard) */
+.bracket-node__team.is-winner {
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.bracket-node__team.is-winner strong {
+  color: var(--primary);
+}
+
+.playoff-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.playoff-list__stage {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.playoff-list__stage > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+.playoff-list__stage > header small {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.playoff-list__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: var(--radius);
+  background: var(--surface-container);
+  padding: 0.5rem 0.75rem;
+  color: var(--on-surface);
+  font-size: 0.875rem;
+}
+
+.playoff-list__pair > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playoff-list__pair > span:last-child {
+  text-align: right;
+}
+
+.playoff-list__pair > strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.playoff-list__pair .is-winner {
+  color: var(--primary);
+  font-weight: 800;
+}

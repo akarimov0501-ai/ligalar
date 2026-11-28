@@ -1,0 +1,336 @@
+/* Modal'lar: umumiy modal, turnir yaratish formasi */
+
+.modal-backdrop {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.48);
+  padding: 1rem;
+  backdrop-filter: blur(4px);
+}
+
+.modal-card {
+  width: min(100%, 30rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-lg);
+  padding: 1.25rem;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.75rem;
+}
+
+.modal-header h2 {
+  color: var(--on-surface);
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.modal-card > p {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.share-link-row,
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.share-link-row input {
+  min-width: 0;
+  flex: 1;
+}
+
+.share-link-row input {
+  width: 100%;
+  min-height: 2.5rem;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius);
+  background: var(--surface-elevated);
+  padding: 0.5rem 0.65rem;
+  outline: none;
+}
+
+.share-link-row input:focus {
+  border-color: var(--primary-hover);
+  box-shadow: var(--focus-ring);
+}
+
+.modal-actions {
+  justify-content: flex-end;
+}
+
+.tournament-create-modal {
+  width: min(100%, 42rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+
+.tournament-create-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  border: 1px solid var(--mint-container);
+  border-radius: var(--radius-md);
+  background: var(--surface-container-low);
+  padding: 0.875rem;
+}
+
+.tournament-create-intro__icon {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--primary-fixed);
+  color: var(--on-primary-fixed);
+}
+
+.tournament-create-intro strong {
+  display: block;
+  color: var(--on-surface);
+  font-size: 0.875rem;
+}
+
+.tournament-create-intro p {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.tournament-create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.tournament-create-form .form-field {
+  gap: 0.35rem;
+}
+
+.tournament-create-form .form-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+}
+
+.tournament-create-form .form-control {
+  min-height: 2.75rem;
+}
+
+.tournament-date-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.tournament-status-fieldset {
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.tournament-status-fieldset legend {
+  margin-bottom: 0.5rem;
+  color: var(--on-surface);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+.tournament-status-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.tournament-status-option {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-elevated);
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.tournament-status-option:hover {
+  border-color: #94a3b8;
+  background: var(--surface-container-low);
+}
+
+.tournament-status-option.is-selected {
+  border-color: var(--primary-hover);
+  background: var(--mint-container);
+  box-shadow: var(--focus-ring);
+}
+
+.tournament-status-option input {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  margin: 0.1rem 0 0;
+  accent-color: var(--primary);
+}
+
+.tournament-status-option strong,
+.tournament-status-option small {
+  display: block;
+}
+
+.tournament-status-option strong {
+  color: var(--on-surface);
+  font-size: 0.75rem;
+}
+
+.tournament-status-option small {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  line-height: 1.35;
+}
+
+.tournament-preview-hint {
+  border-radius: var(--radius);
+  background: var(--warning-container);
+  color: var(--warning);
+  padding: 0.65rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.tournament-form-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  border: 1px solid rgba(186, 26, 26, 0.2);
+  border-radius: var(--radius);
+  background: var(--danger-container);
+  color: var(--danger);
+  padding: 0.7rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.tournament-create-actions {
+  margin-top: 0.25rem;
+}
+
+
+/* While a dialog is open the page underneath does not scroll (wheel and touch would otherwise
+   chain to it once the dialog reaches its end). */
+body:has(.modal-backdrop) {
+  overflow: hidden;
+}
+
+.modal-card {
+  overscroll-behavior: contain;
+}
+
+/* Tasdiqlash oynasi (components/confirm-dialog.tsx): sits above other modals */
+.confirm-backdrop {
+  z-index: 260;
+}
+
+.confirm-dialog {
+  width: min(100%, 28rem);
+}
+
+.confirm-dialog__header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.confirm-dialog__header h2 {
+  color: var(--on-surface);
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.confirm-dialog__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--mint-container);
+  color: var(--primary);
+}
+
+.confirm-dialog--danger .confirm-dialog__icon {
+  background: var(--danger-container);
+  color: var(--danger);
+}
+
+.confirm-dialog__message {
+  margin-top: 0.85rem;
+  color: var(--on-surface-muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.confirm-dialog__field {
+  margin-top: 0.85rem;
+}
+
+.button--danger {
+  background: var(--danger);
+  color: #ffffff;
+  box-shadow: 0 4px 10px -3px rgba(186, 26, 26, 0.32);
+}
+
+.button--danger:hover:not(:disabled) {
+  background: #93000a;
+}
+
+.button--danger-ghost {
+  background: transparent;
+  color: var(--danger);
+}
+
+.button--danger-ghost:hover:not(:disabled) {
+  background: var(--danger-container);
+}
+
+/* Qur'a oynasi: number of matches and rounds the chosen groups give */
+.draw-summary {
+  border: 1px solid var(--mint-container);
+  border-radius: var(--radius);
+  background: var(--surface-container-low);
+  color: var(--on-surface-muted);
+  padding: 0.7rem 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.draw-summary strong {
+  color: var(--on-surface);
+}

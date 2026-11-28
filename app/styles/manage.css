@@ -1,0 +1,1040 @@
+/* Manage: boshqaruv summary, jadvallar, manager modal'lari */
+
+.table-empty {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  padding: 2rem;
+  text-align: center;
+}
+
+.management-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, var(--surface-elevated), var(--mint-container));
+  box-shadow: var(--shadow-sm);
+  padding: 1.25rem;
+}
+
+.management-summary__identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.management-summary__identity .button {
+  margin-left: auto;
+}
+
+.management-summary__icon {
+  display: inline-flex;
+  width: 3rem;
+  height: 3rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--primary-fixed);
+  color: var(--on-primary-fixed);
+}
+
+.management-summary h2 {
+  margin-top: 0.25rem;
+  color: var(--on-surface);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.management-summary p {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.management-summary__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.management-summary__stats > div {
+  display: flex;
+  min-width: 5.5rem;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.72);
+  padding: 0.65rem 0.75rem;
+}
+
+.management-summary__stats strong {
+  color: var(--primary);
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+}
+
+.management-summary__stats span {
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.6875rem;
+}
+
+.management-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.management-card {
+  min-width: 0;
+}
+
+.management-table {
+  min-width: 42rem;
+}
+
+.management-table th:last-child,
+.management-table td:last-child {
+  width: 7rem;
+  text-align: right;
+}
+
+.table-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.15rem;
+}
+
+.table-actions .icon-button {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  border-color: var(--border);
+  background: var(--surface-elevated);
+}
+
+.match-time-cell,
+.match-teams-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.match-time-cell strong {
+  color: var(--on-surface);
+  font-size: 0.75rem;
+}
+
+.match-time-cell small {
+  color: var(--muted);
+  font-size: 0.6875rem;
+}
+
+.match-teams-cell {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.15rem 0.4rem;
+  min-width: 12rem;
+}
+
+.match-teams-cell span {
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--surface-container);
+  color: var(--primary);
+  font-size: 0.625rem;
+  font-weight: 800;
+}
+
+.match-teams-cell strong {
+  overflow: hidden;
+  color: var(--on-surface);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.match-teams-cell em {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.625rem;
+  font-style: normal;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.score-cell {
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.manager-modal {
+  width: min(100%, 38rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+
+.manager-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.manager-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.manager-form__row .form-field {
+  min-width: 0;
+}
+
+.manager-form__error {
+  border: 1px solid rgba(186, 26, 26, 0.2);
+  border-radius: var(--radius);
+  background: var(--danger-container);
+  color: var(--danger);
+  padding: 0.7rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.manager-form__actions {
+  margin-top: 0.25rem;
+}
+
+.manager-result-teams {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--on-surface);
+  text-align: center;
+}
+
+.manager-result-teams span {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.crest-upload {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.crest-upload__preview {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.crest-upload__preview .team-crest {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+}
+
+.crest-upload__controls {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.crest-upload__controls .form-hint {
+  width: 100%;
+}
+
+.result-score-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.result-score-grid .form-field {
+  min-width: 0;
+}
+
+.result-score-grid .form-label {
+  min-height: 2.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result-score-separator {
+  padding-bottom: 1.85rem;
+  color: var(--muted);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+
+/* Turnir yakuni, arxiv va yuklab olish */
+
+.management-summary__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.management-summary__identity .management-summary__actions .button {
+  margin-left: 0;
+}
+
+.tournament-outcome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 1.25rem;
+}
+
+.tournament-outcome--champion {
+  border-color: #facc15;
+  background: linear-gradient(120deg, var(--surface-elevated), var(--warning-container));
+}
+
+.tournament-outcome--ready {
+  border-color: var(--primary-hover);
+  background: linear-gradient(120deg, var(--surface-elevated), var(--mint-container));
+}
+
+.tournament-outcome--archived {
+  background: var(--surface-container-low);
+}
+
+.tournament-outcome__icon {
+  display: inline-flex;
+  width: 3.25rem;
+  height: 3.25rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--primary-fixed);
+  color: var(--on-primary-fixed);
+}
+
+.tournament-outcome--champion .tournament-outcome__icon {
+  background: #fde68a;
+  color: var(--warning);
+}
+
+.tournament-outcome--archived .tournament-outcome__icon {
+  background: var(--surface-high);
+  color: var(--muted);
+}
+
+.tournament-outcome__body {
+  display: flex;
+  min-width: 14rem;
+  flex: 1 1 18rem;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tournament-outcome__body strong {
+  color: var(--on-surface);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.tournament-outcome__body p {
+  color: var(--on-surface-muted);
+  font-size: 0.8125rem;
+}
+
+.tournament-outcome__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.archive-card {
+  margin-top: 1.5rem;
+}
+
+.archive-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.archive-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+  padding: 0.85rem 1.25rem;
+}
+
+.archive-list li > div:first-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.archive-list small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .tournament-outcome__actions,
+  .management-summary__actions {
+    width: 100%;
+  }
+
+  .tournament-outcome__actions .button {
+    flex: 1 1 auto;
+  }
+}
+
+/* Invite codes (staff seats, captain codes) */
+.invite-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface-container-low);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.captain-slots {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.captain-slots h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.captain-seat {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.captain-seat h2 {
+  margin: 0;
+}
+
+.subscription-card h2 {
+  margin: 1rem 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+/* Toast xabarlari: sahifa pastga aylantirilgan bo'lsa ham ko'rinadi va kontentni surmaydi */
+.toast-region {
+  position: fixed;
+  z-index: 250;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  width: min(calc(100% - 2rem), 26rem);
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid rgba(21, 128, 61, 0.25);
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-lg);
+  color: var(--on-surface);
+  padding: 0.65rem 0.6rem 0.65rem 0.8rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  pointer-events: auto;
+  animation: toast-in 160ms ease-out;
+}
+
+.toast > svg:first-child {
+  flex: 0 0 auto;
+  color: var(--primary);
+}
+
+.toast p {
+  min-width: 0;
+  flex: 1;
+}
+
+.toast .button,
+.toast__close {
+  flex: 0 0 auto;
+}
+
+.toast__close {
+  min-width: 2rem;
+  min-height: 2rem;
+}
+
+.toast--error {
+  border-color: rgba(186, 26, 26, 0.3);
+  background: var(--danger-container);
+}
+
+.toast--error > svg:first-child {
+  color: var(--danger);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+/* Natija oynasi: katta raqam maydonlari, siljimaydigan penalti bo'limi, gol mualliflari */
+.manager-modal:focus {
+  outline: none;
+}
+
+.result-score-input {
+  min-height: 3.25rem;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  text-align: center;
+}
+
+.result-penalty legend small {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.result-penalty.is-inactive {
+  opacity: 0.5;
+}
+
+.result-penalty.is-inactive .tournament-status-option {
+  cursor: default;
+}
+
+.result-scorers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.result-scorers__label {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* Long team names wrap instead of cutting "gol mualliflari"; the counter stays on one line. */
+.result-scorers__label span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.result-scorers__label small {
+  flex: 0 0 auto;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-scorers__label small.is-over {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.result-scorers__toggle {
+  align-self: flex-start;
+}
+
+.result-next {
+  align-items: flex-start;
+  font-size: 0.8125rem;
+}
+
+.result-next strong {
+  color: var(--on-surface);
+}
+
+.field-error {
+  margin-top: 0.35rem;
+  color: var(--danger);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.manager-form__warning {
+  border: 1px solid rgba(161, 98, 7, 0.25);
+  border-radius: var(--radius);
+  background: var(--warning-container);
+  color: var(--warning);
+  padding: 0.7rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+/* Turnir holati bosqichlari: Qoralama -> Faol -> Yakunlangan */
+.status-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.status-steps__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--muted);
+  padding: 0.2rem 0.65rem 0.2rem 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.status-steps__dot {
+  display: inline-flex;
+  width: 1.15rem;
+  height: 1.15rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--surface-high);
+  font-size: 0.625rem;
+}
+
+.status-steps__item.is-done {
+  color: var(--primary);
+}
+
+.status-steps__item.is-done .status-steps__dot {
+  background: var(--primary-fixed);
+  color: var(--on-primary-fixed);
+}
+
+.status-steps__item.is-current {
+  background: var(--primary-container);
+  color: var(--on-primary);
+}
+
+.status-steps__item.is-current .status-steps__dot {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* O'yinlar ro'yxati: bosqich tablari, holat filtri, qidiruv */
+.match-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.match-filters .filter-tabs small {
+  margin-left: 0.2rem;
+  font-size: 0.6875rem;
+  opacity: 0.7;
+}
+
+.match-filters__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.match-filters__search {
+  width: 14rem;
+  min-height: 2.5rem;
+}
+
+.table-empty__hint {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+}
+
+.bracket-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bracket-empty__reason {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+/* Yuklanish skeleti: sahifa ramkasi saqlanadi */
+.skeleton {
+  display: block;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--surface-container) 25%, var(--surface-high) 50%, var(--surface-container) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.2s ease-in-out infinite;
+}
+
+.dashboard-sidebar .skeleton {
+  background: rgba(255, 255, 255, 0.08);
+  animation: none;
+}
+
+.skeleton--nav { height: 2.5rem; margin-top: 0.5rem; }
+.skeleton--pill { width: 12rem; height: 2.25rem; border-radius: 999px; }
+.skeleton--avatar { width: 9rem; height: 2.5rem; border-radius: 999px; }
+.skeleton--eyebrow { width: 10rem; height: 1.25rem; }
+.skeleton--title { width: min(100%, 22rem); height: 2rem; margin-top: 0.75rem; }
+.skeleton--text { width: min(100%, 34rem); height: 1rem; margin-top: 0.75rem; }
+.skeleton--summary { height: 6.5rem; margin-top: 1.5rem; border-radius: var(--radius-lg); }
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.skeleton--card { height: 16rem; border-radius: var(--radius-lg); }
+
+@keyframes skeleton-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .toast-region {
+    left: 1rem;
+    width: auto;
+  }
+
+  .match-filters__row,
+  .match-filters__search {
+    width: 100%;
+  }
+}
+
+/* "Keyingi qadam": the organizer's path (numbered steps) and the one action to take now */
+.next-step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--primary-hover);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, var(--surface-elevated), var(--mint-container));
+  box-shadow: var(--shadow-sm);
+  padding: 1.25rem;
+}
+
+.next-step-card__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.next-step-card__steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--muted);
+  padding: 0.2rem 0.65rem 0.2rem 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.next-step-card__steps li > span {
+  display: inline-flex;
+  width: 1.15rem;
+  height: 1.15rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--surface-high);
+  font-size: 0.625rem;
+}
+
+.next-step-card__steps li.is-done {
+  color: var(--primary);
+}
+
+.next-step-card__steps li.is-done > span {
+  background: var(--primary-fixed);
+  color: var(--on-primary-fixed);
+}
+
+.next-step-card__steps li.is-current {
+  background: var(--primary-container);
+  color: var(--on-primary);
+}
+
+.next-step-card__steps li.is-current > span {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.next-step-card__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.next-step-card__body {
+  min-width: min(100%, 18rem);
+  flex: 1 1 22rem;
+}
+
+.next-step-card__body h2 {
+  margin-top: 0.15rem;
+  color: var(--on-surface);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.next-step-card__body p {
+  margin-top: 0.35rem;
+  color: var(--on-surface-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.next-step-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .next-step-card__actions,
+  .next-step-card__actions .button {
+    width: 100%;
+  }
+}
+
+.scroll-anchor {
+  scroll-margin-top: calc(var(--topbar-height) + 1rem);
+}
+
+/* Unavailable actions stay tappable (GuardedButton) and explain why in an info toast.
+   Grey and dashed, so they do not read as active buttons (opacity alone was too faint). */
+.button.is-blocked,
+.button.is-blocked:hover:not(:disabled) {
+  border: 1px dashed var(--input-border);
+  background: #f1f5f9;
+  box-shadow: none;
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.8;
+  transform: none;
+}
+
+.toast--info {
+  border-color: var(--input-border);
+}
+
+.toast--info > svg:first-child {
+  color: var(--muted);
+}
+
+/* Text next to the match action icons, shown where the list becomes cards (phones). */
+.action-label {
+  display: none;
+}
+
+/* On phones the match list becomes cards: time and status on top, the teams with the score,
+   then the actions — instead of a wide table whose score and buttons sit off-screen. */
+@media (max-width: 640px) {
+  .match-management-table,
+  .match-management-table tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .match-management-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .match-management-table tbody tr {
+    display: grid;
+    grid-template-areas:
+      "time status"
+      "teams score"
+      "actions actions";
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.75rem 0.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .match-management-table tbody td,
+  .match-management-table tbody td:first-child,
+  .match-management-table tbody td:nth-child(2),
+  .match-management-table tbody td:last-child {
+    display: block;
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .match-management-table td:nth-child(1) { grid-area: time; }
+  .match-management-table td:nth-child(2) { grid-area: teams; }
+  .match-management-table td:nth-child(3) { grid-area: score; text-align: right; }
+  .match-management-table td:nth-child(4) { grid-area: status; text-align: right; }
+  .match-management-table td:nth-child(5) { grid-area: actions; }
+
+  .match-management-table .match-teams-cell {
+    min-width: 0;
+  }
+
+  .match-management-table .score-cell {
+    font-size: 1.125rem;
+  }
+
+  .match-management-table .table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.5rem;
+  }
+
+  .match-management-table .table-actions .icon-button {
+    gap: 0.35rem;
+    padding: 0.375rem 0.7rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .match-management-table .action-label {
+    display: inline;
+  }
+
+  .match-management-table .table-actions .icon-button.is-primary-action {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .skeleton {
+    animation: none;
+  }
+}
+
+/* Sections of /manage */
+.manage-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+
+.manage-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.manage-tab {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.4rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  padding: 0.75rem 0.75rem;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.manage-tab:hover {
+  color: var(--on-surface);
+}
+
+.manage-tab.is-active {
+  border-bottom-color: var(--primary);
+  color: var(--on-surface);
+}
+
+.manage-tab__count {
+  border-radius: var(--radius-full);
+  background: var(--surface-container-low);
+  padding: 0 0.5rem;
+  font-size: 0.75rem;
+}
+
+.manage-tab__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--warning);
+}
+
+.manage-panel {
+  display: grid;
+  gap: 1.5rem;
+}

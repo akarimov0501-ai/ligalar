@@ -1,0 +1,124 @@
+/* Responsive qoidalar (schedule, statistics, match-center, manage) */
+
+@media (min-width: 64rem) {
+  .schedule-layout {
+    grid-template-columns: minmax(0, 8fr) minmax(18rem, 4fr);
+  }
+
+  .schedule-main-column,
+  .schedule-side-column {
+    gap: 1.5rem;
+  }
+
+  .optional-column {
+    display: table-cell;
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .optional-column {
+    display: none;
+  }
+
+  .section-page-header {
+    align-items: flex-start;
+  }
+
+  .section-page-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 40rem) {
+  .tournament-switcher {
+    max-width: 10rem;
+    overflow: hidden;
+  }
+
+  .tournament-switcher span:not(.tournament-switcher__icon) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .section-page-actions {
+    width: 100%;
+  }
+
+  .section-page-actions > .button {
+    flex: 1;
+  }
+
+  .view-toggle {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .view-toggle button {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .filter-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .filter-tabs {
+    width: 100%;
+  }
+
+  .filter-select {
+    width: 100%;
+  }
+
+  .filter-select select {
+    flex: 1;
+  }
+
+  .metric-highlight-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tournament-date-grid,
+  .tournament-status-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tournament-create-actions {
+    flex-direction: column-reverse;
+  }
+
+  .tournament-create-actions .button {
+    width: 100%;
+  }
+
+  .management-summary {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .management-summary__stats {
+    width: 100%;
+  }
+
+  .management-summary__stats > div {
+    flex: 1;
+  }
+
+  .manager-form__row,
+  .result-score-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .result-score-separator {
+    display: none;
+  }
+
+  .manager-form__actions {
+    flex-direction: column-reverse;
+  }
+
+  .manager-form__actions .button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,236 @@
+/* Layout fixes from the UX review. Loaded last so these rules can correct the
+   earlier layers (dashboard.css, dashboard-polish.css, responsive-secondary.css)
+   without rewriting them. */
+
+/* ---- Standings tables --------------------------------------------------
+   .standings-table forces min-width: 32rem, which overflowed the dashboard
+   side column and pushed "Ochko"/"T/N" out of view even at 1440px. */
+.standings-card .standings-table,
+.standings-table.schedule-table {
+  min-width: 0;
+}
+
+.standings-card .standings-table th:nth-child(2),
+.standings-card .standings-table td:nth-child(2),
+.schedule-table th:nth-child(2),
+.schedule-table td:nth-child(2) {
+  width: 100%;
+  min-width: 6.5rem;
+}
+
+.standings-card .standings-table th,
+.schedule-table th {
+  letter-spacing: 0;
+}
+
+@media (max-width: 79.99rem) {
+  .standings-card {
+    padding: 1rem;
+  }
+}
+
+.standings-card .standings-table th,
+.standings-card .standings-table td,
+.schedule-table th,
+.schedule-table td {
+  padding-inline: 0.35rem;
+}
+
+/* ---- Two-column pages ---------------------------------------------------
+   Next to the 16rem sidebar, a 64–80rem viewport leaves ~46rem of content.
+   Split in two, the main column dropped to ~17rem and live scores, fixtures
+   and tables were crushed. Stay single-column until 80rem. */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .dashboard-grid,
+  .schedule-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .preview-badge {
+    display: none;
+  }
+}
+
+@media (min-width: 80rem) {
+  .schedule-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem);
+  }
+}
+
+/* ---- Schedule ----------------------------------------------------------- */
+/* On phones "Och" (points) must stay on screen without sideways scrolling. */
+@media (max-width: 40rem) {
+  .schedule-table .team-crest {
+    display: none;
+  }
+
+  .standings-table.schedule-table th:nth-child(2),
+  .standings-table.schedule-table td:nth-child(2) {
+    min-width: 5.5rem;
+  }
+}
+
+
+/* Three fixed columns squeezed the cards in the side column until the icons
+   overlapped the text. */
+.metric-highlight-grid {
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+
+.schedule-side-column .metric-highlight-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---- Dashboard ---------------------------------------------------------- */
+.events-grid {
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+
+.event-card__top {
+  flex-wrap: wrap;
+}
+
+.event-card__time {
+  white-space: nowrap;
+}
+
+/* Fixture cards switch to a row only when their own column is wide enough;
+   the viewport breakpoint made venue text overlap team names at ~1024px. */
+.fixtures-list {
+  container-type: inline-size;
+}
+
+.fixtures-list .fixture-card {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.fixtures-list .fixture-card__details {
+  flex-wrap: wrap;
+}
+
+@container (min-width: 34rem) {
+  .fixtures-list .fixture-card {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .fixtures-list .fixture-card__details {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Day labels are now "25-sentabr"; the 3.5rem uppercase box split them. */
+.fixture-card__time {
+  width: auto;
+  min-width: 4.75rem;
+  padding-inline: 0.5rem;
+}
+
+.fixture-card__time span {
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* The name wrapper had no min-width, so long names were clipped instead of
+   ellipsized. */
+.live-match-team > div {
+  min-width: 0;
+}
+
+/* ---- Top bar ------------------------------------------------------------ */
+.dashboard-topbar__leading {
+  min-width: 0;
+  flex: 1 1 12rem;
+}
+
+/* The search box had a fixed 18rem and starved the title down to "T…". */
+.dashboard-search {
+  min-width: 10rem;
+  flex: 0 1 18rem;
+}
+
+.dashboard-topbar__title,
+.dashboard-topbar__subtitle {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Between 64rem and 80rem the profile name pushed the page into horizontal
+   scroll; the avatar alone is enough there. */
+@media (max-width: 79.99rem) {
+  .profile-button__copy {
+    display: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  /* The avatar is not interactive; on phones it only took a whole row. */
+  .dashboard-topbar .profile-button {
+    display: none;
+  }
+
+  .dashboard-topbar__inner {
+    align-items: center;
+  }
+
+  .dashboard-search {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---- Manage ------------------------------------------------------------- */
+.management-summary__identity {
+  flex-wrap: wrap;
+}
+
+/* The teams cell is a two-column grid; "vs" used to take a cell of its own and
+   shifted the away team out of line. */
+.match-teams-cell em {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 0.625rem;
+  font-style: normal;
+  line-height: 1;
+  text-align: left;
+}
+
+/* Playoff card, teams/matches grid and top scorers were touching (0px). */
+.management-grid,
+.management-grid + .management-card {
+  margin-top: 1.5rem;
+}
+
+.members-section {
+  margin-top: 2rem;
+}
+
+.members-section .page-title {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+@media (max-width: 40rem) {
+  .section-page-actions {
+    flex-wrap: wrap;
+  }
+
+  .section-page-actions > .button {
+    flex: 1 1 calc(50% - 0.5rem);
+    min-width: 0;
+  }
+
+  .section-page-actions > .button--primary {
+    flex-basis: 100%;
+  }
+}
+
+/* ---- Login -------------------------------------------------------------- */
+.login-grid.login-grid--single {
+  width: 100%;
+  max-width: 30rem;
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: auto;
+}

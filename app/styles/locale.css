@@ -1,0 +1,18 @@
+.language-switcher { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; color: #166534; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 6px 9px; min-height: 40px; }
+.language-switcher select { font: inherit; font-size: 13px; font-weight: 600; color: inherit; background: transparent; border: 0; min-width: 80px; cursor: pointer; max-width: 100%; }
+.language-switcher:focus-within { outline: 2px solid #15803d; outline-offset: 3px; }
+.locale-standalone { display: flex; justify-content: flex-end; padding: 12px 20px; }
+.auth-page, .config-page { position: relative; }
+.auth-page > .locale-standalone, .config-page > .locale-standalone { position: absolute; top: 0; right: 0; }
+.auth-page:has(> .locale-standalone), .config-page:has(> .locale-standalone) { padding-top: 80px; }
+.dashboard-topbar__trailing { flex-wrap: wrap; }
+.home-header, .login-header__actions { flex-wrap: wrap; }
+.form-label, .button, .sidebar__link-label, .quick-action__label { overflow-wrap: anywhere; }
+html[lang="ru"] body { font-family: Arial, Helvetica, sans-serif; }
+html[lang="ru"] .home-hero__copy h1 { font-size: clamp(34px, 4vw, 62px); }
+@media (max-width: 600px) {
+  .language-switcher { padding: 4px 7px; min-height: 36px; }
+  .language-switcher select { font-size: 12px; min-width: 75px; }
+  .home-header { gap: 12px; }
+  .home-nav { order: 3; width: 100%; justify-content: center; }
+}

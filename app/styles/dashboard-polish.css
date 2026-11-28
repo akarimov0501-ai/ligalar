@@ -1,0 +1,112 @@
+/* Dashboard polish: nozik soyalar va mobil topbar sozlamalari */
+
+/* Dashboard polish */
+.dashboard-banner {
+  border-radius: var(--radius-xl);
+  box-shadow: 0 16px 40px -24px rgba(0, 101, 44, 0.7);
+}
+
+.kpi-card {
+  min-height: 8.5rem;
+  border-color: rgba(203, 213, 225, 0.82);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.035);
+}
+
+.kpi-card:hover {
+  box-shadow: 0 12px 28px -20px rgba(15, 23, 42, 0.3);
+}
+
+.live-match-card--live {
+  border-color: rgba(34, 197, 94, 0.45);
+  background:
+    radial-gradient(circle at 50% -40%, rgba(74, 222, 128, 0.18), transparent 13rem),
+    var(--surface-elevated);
+  box-shadow: 0 14px 34px -24px rgba(21, 128, 61, 0.5);
+}
+
+.fixture-card,
+.standings-card,
+.dashboard-widget,
+.event-card {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.035);
+}
+
+.dashboard-main-column > section + section {
+  padding-top: 0.25rem;
+}
+
+@media (max-width: 40rem) {
+  .dashboard-topbar__inner {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-block: 0.625rem;
+  }
+
+  .dashboard-topbar__leading {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .dashboard-topbar__trailing {
+    flex: 0 0 auto;
+  }
+
+  .dashboard-create-button {
+    display: inline-flex;
+    width: 2.75rem;
+    min-width: 2.75rem;
+    padding-inline: 0;
+    font-size: 0;
+  }
+
+  .dashboard-create-button svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .dashboard-search {
+    display: block;
+    order: 3;
+    width: 100%;
+  }
+
+  .dashboard-search .form-control {
+    min-height: 2.75rem;
+    background: rgba(255, 255, 255, 0.96);
+  }
+
+  .dashboard-content {
+    padding-top: 1rem;
+  }
+
+  .dashboard-banner {
+    padding: 1.25rem;
+  }
+
+  .dashboard-banner__actions .button {
+    flex: 1 1 100%;
+  }
+
+  .kpi-grid {
+    gap: 0.75rem;
+  }
+
+  .kpi-card {
+    min-height: 0;
+  }
+
+  .live-match-card__scoreboard {
+    grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr);
+  }
+
+  .live-match-team__meta {
+    display: none;
+  }
+
+  .fixture-card__teams {
+    gap: 0.45rem;
+    font-size: 0.8rem;
+  }
+}
+
+
