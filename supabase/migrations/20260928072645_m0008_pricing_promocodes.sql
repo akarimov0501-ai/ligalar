@@ -65,34 +65,6 @@ on conflict (code) do update set
   price_uzs = excluded.price_uzs,
   is_active = excluded.is_active;
 
-insert into public.promo_codes (
-  code,
-  discount_type,
-  discount_value,
-  applicable_plan_code,
-  is_active,
-  starts_at,
-  expires_at,
-  max_redemptions
-)
-values (
-  'JISOO103',
-  'percent',
-  10,
-  'amateur_15d',
-  true,
-  null,
-  null,
-  null
-)
-on conflict (code) do update set
-  discount_type = excluded.discount_type,
-  discount_value = excluded.discount_value,
-  applicable_plan_code = excluded.applicable_plan_code,
-  is_active = excluded.is_active,
-  starts_at = excluded.starts_at,
-  expires_at = excluded.expires_at,
-  max_redemptions = excluded.max_redemptions;
 
 create or replace function public.get_pricing_quote(
   p_plan_code text,
